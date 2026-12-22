@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Clients — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Clients{% endblock %}
+{% block page_id %}clients{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Clients Directory</h1>
+    <p class="page-subtitle">Save client details once and quick-fill them into any new quotation.</p>
+  </div>
+  <button type="button" class="btn btn-primary-saas" id="addClientBtn">
+    <i class="bi bi-person-plus"></i> Add Client
+  </button>
+</div>
+
+<div class="saas-card">
+  <div class="saas-card-header flex-wrap gap-3">
+    <h3 class="saas-card-title">Saved Clients <span class="badge bg-light text-secondary border ms-1" id="clientsTotalBadge">0</span></h3>
+    <div class="position-relative">
+      <i class="bi bi-search position-absolute text-muted" style="left:11px;top:50%;transform:translateY(-50%);font-size:13px;"></i>
+      <input type="search" class="form-control form-control-sm" id="clientSearchInput" placeholder="Search clients..." style="padding-left:32px;width:240px;">
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="saas-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Contact Person</th>
+          <th>Email &amp; Phone</th>
+          <th>Quotations</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="clientsTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Client Modal -->
+<div class="modal fade" id="clientModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content border-0 shadow-lg" style="border-radius:16px;" id="clientForm">
+      <div class="modal-header border-bottom px-4 py-3">
+        <h5 class="modal-title fw-bold mb-0" id="clientModalTitle">Add Client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <input type="hidden" id="cliId">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label" for="cliName">Client / Company Name<span class="req">*</span></label>
+            <input type="text" class="form-control" id="cliName" required placeholder="e.g. Horizon Labs Inc.">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="cliContact">Contact Person</label>
+            <input type="text" class="form-control" id="cliContact" placeholder="Full name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="cliPhone">Phone</label>
+            <input type="tel" class="form-control" id="cliPhone" placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="cliEmail">Email<span class="req">*</span></label>
+            <input type="email" class="form-control" id="cliEmail" required placeholder="contact@client.com">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="cliAddress">Address</label>
+            <textarea class="form-control" id="cliAddress" rows="2" placeholder="Billing address"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-top px-4 py-3">
+        <button type="button" class="btn btn-outline-saas btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary-saas btn-sm px-3">Save Client</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages.js' %}"></script>
+{% endblock %}

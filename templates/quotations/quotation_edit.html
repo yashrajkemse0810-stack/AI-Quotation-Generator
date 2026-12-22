@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Quotation — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Post-Submission Editing{% endblock %}
+{% block page_id %}edit{% endblock %}
+
+{% block content %}
+<div class="page-header no-print">
+  <div>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <h1 id="editHeading">Edit QT-2026-1048</h1>
+      <span id="editStatusBadge"></span>
+    </div>
+    <p class="page-subtitle">Reopen and revise submitted or draft quotations. The live A4 preview updates on every keystroke.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <select class="form-select form-select-sm" id="editQuoteSwitcher" style="width:205px;" aria-label="Switch quotation"></select>
+    <button type="button" class="btn btn-outline-saas btn-sm" id="editExportPdfBtn">
+      <i class="bi bi-file-earmark-pdf"></i> Export Updated PDF
+    </button>
+    <button type="button" class="btn btn-primary-saas btn-sm" id="editSaveTopBtn">
+      <i class="bi bi-check2-circle"></i> Save Changes
+    </button>
+  </div>
+</div>
+
+<!-- Revision Alert -->
+<div class="amber-warning-banner mb-3 d-none no-print" id="revisionNotice">
+  <i class="bi bi-clock-history fs-5 flex-shrink-0"></i>
+  <div>
+    <strong>Editing a submitted quotation:</strong> Changes update your quotation locally immediately upon saving (future <code class="font-mono-code">PUT /api/quotations/{id}/</code>). Remember to export an updated PDF for your client.
+  </div>
+</div>
+
+<!-- Split Editor + Live Preview -->
+<div class="edit-split-grid">
+  <!-- LEFT: EDIT CONTROLS -->
+  <div class="d-flex flex-column gap-3 no-print">
+    <!-- Meta & Template -->
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title"><i class="bi bi-sliders2 text-primary"></i>Dates, Currency &amp; Template</h3>
+        <button type="button" class="btn btn-sm btn-soft-primary" id="editOpenAiBtn"><i class="bi bi-stars"></i> AI Edit</button>
+      </div>
+      <div class="saas-card-body">
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <label class="form-label" for="eIssueDate">Issue Date</label>
+            <input type="date" class="form-control form-control-sm" id="eIssueDate">
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label" for="eValidUntil">Due Date</label>
+            <input type="date" class="form-control form-control-sm" id="eValidUntil">
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label" for="eCurrency">Currency</label>
+            <select class="form-select form-select-sm" id="eCurrency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="INR">INR (₹)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="col-sm-5">
+            <label class="form-label" for="eReference">Reference / PO #</label>
+            <input type="text" class="form-control form-control-sm" id="eReference">
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label" for="eTemplate">Template</label>
+            <select class="form-select form-select-sm" id="eTemplate">
+              <option value="classic">Classic</option>
+              <option value="modern">Modern</option>
+              <option value="minimal">Minimal</option>
+              <option value="bold">Bold</option>
+              <option value="corporate">Corporate</option>
+              <option value="creative">Creative</option>
+            </select>
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label" for="eStatus">Status</label>
+            <select class="form-select form-select-sm" id="eStatus">
+              <option value="DRAFT">Draft</option>
+              <option value="SENT">Sent</option>
+              <option value="ACCEPTED">Accepted</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client Info -->
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title"><i class="bi bi-person-badge text-primary"></i>Client Information</h3>
+      </div>
+      <div class="saas-card-body">
+        <div class="row g-3">
+          <div class="col-sm-7">
+            <label class="form-label" for="eClientName">Client Name</label>
+            <input type="text" class="form-control form-control-sm" id="eClientName">
+          </div>
+          <div class="col-sm-5">
+            <label class="form-label" for="eClientContact">Contact Person</label>
+            <input type="text" class="form-control form-control-sm" id="eClientContact">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="eClientEmail">Email</label>
+            <input type="email" class="form-control form-control-sm" id="eClientEmail">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="eClientPhone">Phone</label>
+            <input type="tel" class="form-control form-control-sm" id="eClientPhone">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="eClientAddress">Address</label>
+            <textarea class="form-control form-control-sm" id="eClientAddress" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line Items -->
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title"><i class="bi bi-list-check text-primary"></i>Line Items &amp; Pricing</h3>
+        <button type="button" class="btn btn-sm btn-soft-primary" id="editAddItemBtn">
+          <i class="bi bi-plus-lg"></i> Add Item
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0 align-middle" style="min-width:580px;font-size:12.5px;">
+          <thead class="table-light">
+            <tr>
+              <th>Description</th>
+              <th style="width:64px;" class="text-center">Qty</th>
+              <th style="width:94px;" class="text-end">Price</th>
+              <th style="width:68px;" class="text-end">Disc%</th>
+              <th style="width:64px;" class="text-end">Tax%</th>
+              <th style="width:42px;"></th>
+            </tr>
+          </thead>
+          <tbody id="editLineItemsBody"></tbody>
+        </table>
+      </div>
+      <div class="p-3 border-top bg-light d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+        <div class="d-flex flex-wrap gap-3">
+          <span>Subtotal: <strong class="tabular-nums" id="eSubtotal">$0.00</strong></span>
+          <span>Discount: <strong class="tabular-nums text-success" id="eDiscount">$0.00</strong></span>
+          <span>Tax: <strong class="tabular-nums" id="eTax">$0.00</strong></span>
+        </div>
+        <div class="fs-6 fw-bold text-primary tabular-nums">Grand Total: <span id="eGrandTotal">$0.00</span></div>
+      </div>
+    </div>
+
+    <!-- Notes & Payment Terms -->
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title"><i class="bi bi-card-text text-primary"></i>Notes &amp; Payment Terms</h3>
+      </div>
+      <div class="saas-card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="ePaymentTerms">Payment Terms</label>
+            <textarea class="form-control form-control-sm" id="ePaymentTerms" rows="2"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="eDelivery">Delivery Timeline</label>
+            <textarea class="form-control form-control-sm" id="eDelivery" rows="2"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="eNotes">Additional Notes</label>
+            <textarea class="form-control form-control-sm" id="eNotes" rows="2"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="eTerms">Terms &amp; Conditions</label>
+            <textarea class="form-control form-control-sm" id="eTerms" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Save Controls -->
+    <div class="d-flex flex-wrap justify-content-between gap-2 pb-3">
+      <a href="/quotations/" class="btn btn-outline-saas">Back to Quotations</a>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-soft-primary" id="editExportPdfBottomBtn">
+          <i class="bi bi-file-earmark-pdf"></i> Export Updated PDF
+        </button>
+        <button type="button" class="btn btn-primary-saas" id="editSaveBottomBtn">
+          <i class="bi bi-check2-circle"></i> Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: LIVE A4 PREVIEW -->
+  <div class="edit-preview-sticky">
+    <div class="saas-card overflow-hidden">
+      <div class="saas-card-header py-2 px-3 no-print">
+        <span class="fw-bold small"><i class="bi bi-eye text-primary me-1"></i>Live Preview</span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-success-subtle text-success border border-success-subtle" id="editDirtyBadge">Synced</span>
+          <a href="/quotations/preview/" class="btn btn-sm btn-outline-saas py-1 px-2" style="font-size:11.5px;" id="editFullPreviewLink">Full View</a>
+        </div>
+      </div>
+      <div class="edit-preview-viewport" id="editPreviewViewport">
+        <div class="edit-preview-scaler" id="editPreviewScaler">
+          <div class="a4-paper" id="editA4Sheet"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="{% static 'js/preview.js' %}"></script>
+<script src="{% static 'js/edit.js' %}"></script>
+{% endblock %}

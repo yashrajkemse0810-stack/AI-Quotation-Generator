@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Company Profile — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Company Profile{% endblock %}
+{% block page_id %}company{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Company Profile</h1>
+    <p class="page-subtitle">These details automatically prefill Section B and default terms on every new quotation.</p>
+  </div>
+  <button type="button" class="btn btn-primary-saas" id="saveCompanyTopBtn">
+    <i class="bi bi-check2-circle"></i> Save Profile
+  </button>
+</div>
+
+<form id="companyProfileForm">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="saas-card mb-4">
+        <div class="saas-card-header">
+          <h3 class="saas-card-title"><i class="bi bi-building text-primary"></i>Business Information</h3>
+        </div>
+        <div class="saas-card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="cpName">Company Name</label>
+              <input type="text" class="form-control" id="cpName" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="cpAddress">Business Address<span class="req">*</span></label>
+              <textarea class="form-control" id="cpAddress" rows="3" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cpEmail">Billing Email</label>
+              <input type="email" class="form-control" id="cpEmail" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cpPhone">Phone Number</label>
+              <input type="tel" class="form-control" id="cpPhone">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cpTaxId">Tax / GST / VAT ID</label>
+              <input type="text" class="form-control font-mono-code" id="cpTaxId">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cpWebsite">Website</label>
+              <input type="url" class="form-control" id="cpWebsite">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="saas-card">
+        <div class="saas-card-header">
+          <h3 class="saas-card-title"><i class="bi bi-card-text text-primary"></i>Default Quotation Terms</h3>
+        </div>
+        <div class="saas-card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="cpPaymentTerms">Default Payment Terms</label>
+              <textarea class="form-control" id="cpPaymentTerms" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="cpDelivery">Default Delivery Timeline</label>
+              <textarea class="form-control" id="cpDelivery" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="cpNotes">Default Additional Notes</label>
+              <textarea class="form-control" id="cpNotes" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="cpTerms">Default Terms &amp; Conditions</label>
+              <textarea class="form-control" id="cpTerms" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="saas-card mb-4">
+        <div class="saas-card-header">
+          <h3 class="saas-card-title"><i class="bi bi-person-circle text-primary"></i>Account Owner</h3>
+        </div>
+        <div class="saas-card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="cpUserName">Full Name</label>
+              <input type="text" class="form-control" id="cpUserName">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cpUserRole">Role / Title</label>
+              <input type="text" class="form-control" id="cpUserRole">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cpUserEmail">User Email</label>
+              <input type="email" class="form-control" id="cpUserEmail">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="saas-card mb-4">
+        <div class="saas-card-header">
+          <h3 class="saas-card-title"><i class="bi bi-cash-coin text-primary"></i>Pricing Defaults</h3>
+        </div>
+        <div class="saas-card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="cpCurrency">Default Currency</label>
+              <select class="form-select" id="cpCurrency">
+                <option value="USD">USD — US Dollar ($)</option>
+                <option value="EUR">EUR — Euro (€)</option>
+                <option value="INR">INR — Indian Rupee (₹)</option>
+                <option value="GBP">GBP — British Pound (£)</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="cpTaxPct">Default GST / Tax %</label>
+              <input type="number" class="form-control tabular-nums" id="cpTaxPct" min="0" max="100" step="0.1">
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="cpValidityDays">Due Date Offset (Days)</label>
+              <input type="number" class="form-control tabular-nums" id="cpValidityDays" min="1" max="365">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="saas-card p-4" style="background:linear-gradient(145deg,#f5f3ff,#eef2ff);border-color:#ddd6fe;">
+        <div class="fw-bold mb-1"><i class="bi bi-palette text-primary me-1"></i>Brand Assets</div>
+        <p class="small text-secondary mb-3">Logo and authorised signature uploaded in the quotation builder are automatically reused across future quotations.</p>
+        <a href="/quotations/branding/" class="btn btn-sm btn-soft-primary">Manage Logo &amp; Signature</a>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages.js' %}"></script>
+{% endblock %}

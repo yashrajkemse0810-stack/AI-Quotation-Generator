@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Select Template — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Template Selection{% endblock %}
+{% block page_id %}templates{% endblock %}
+
+{% block content %}
+{% include "components/stepper.html" %}
+
+<div class="page-header">
+  <div>
+    <h1>Choose a Quotation Template</h1>
+    <p class="page-subtitle">All six previews render live with <strong id="tplActiveQuoteNum">your active quotation</strong> data. Switch anytime without losing content.</p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <select class="form-select form-select-sm" id="tplQuoteSwitcher" style="min-width:215px;" aria-label="Select quotation to preview"></select>
+  </div>
+</div>
+
+<!-- 6-Template Live Gallery -->
+<div class="row g-4 mb-4" id="templateGalleryGrid"></div>
+
+<!-- Bottom Navigation Bar -->
+<div class="sticky-action-bar">
+  <a href="/quotations/create/" class="btn btn-outline-saas" id="tplBackBtn">
+    <i class="bi bi-arrow-left"></i> Back
+  </a>
+  <div class="d-flex align-items-center gap-3">
+    <span class="small text-muted d-none d-sm-inline">Selected: <strong class="text-dark" id="tplSelectedName">Modern</strong></span>
+    <a href="/quotations/branding/" class="btn btn-primary-saas" id="tplContinueBtn">
+      <span>Continue to Logo &amp; Signature</span>
+      <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates.js' %}"></script>
+{% endblock %}

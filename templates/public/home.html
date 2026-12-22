@@ -1,0 +1,77 @@
+{% extends "public_base.html" %}
+
+{% block title %}Online Business Quotation Generator | QuoteFlow{% endblock %}
+{% block meta_description %}Create professional quotations online with QuoteFlow. Add services, calculate tax and discounts, customize branded templates, and manage clients in one place.{% endblock %}
+{% block og_title %}Online Business Quotation Generator | QuoteFlow{% endblock %}
+
+{% block content %}
+<section class="public-hero public-container grid grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-20">
+  <div class="public-hero-copy">
+    <span class="public-eyebrow"><span></span> QUOTATIONS, WITHOUT THE BUSYWORK</span>
+    <h1>Good work deserves a <em>clear quote.</em></h1>
+    <p>Bring your pricing, client details, and terms together in a polished quotation you can stand behind.</p>
+    <div class="public-hero-actions flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a class="public-cta public-cta-large" href="/register/">Create your workspace <i class="bi bi-arrow-right"></i></a>
+      <a class="public-text-link" href="/about/">Learn about QuoteFlow</a>
+    </div>
+    <div class="public-hero-note"><i class="bi bi-check2-circle"></i> Start with a local demo. No payment details needed.</div>
+  </div>
+  <div class="public-hero-art" aria-label="Quotation document preview">
+    <div class="public-art-badge"><i class="bi bi-lightning-charge-fill"></i><span><small>Live totals</small> Always up to date</span></div>
+    <div class="public-paper">
+      <div class="public-paper-top">
+        <span class="public-paper-logo"><i class="bi bi-building"></i></span>
+        <span class="public-paper-status">QUOTATION</span>
+      </div>
+      <div class="public-paper-title">A thoughtful proposal<br>for your next project.</div>
+      <div class="public-paper-meta"><span>PREPARED FOR</span><strong>Northstar Studio</strong></div>
+      <div class="public-paper-line"><span>Brand and web design</span><strong>$2,400</strong></div>
+      <div class="public-paper-line"><span>Project delivery</span><strong>$850</strong></div>
+      <div class="public-paper-total"><span>ESTIMATED TOTAL</span><strong>$3,250</strong></div>
+      <div class="public-paper-footer"><span>Clear scope</span><span>Confident next steps</span></div>
+    </div>
+    <span class="public-art-caption"><i class="bi bi-pencil-square"></i> Your details, your style</span>
+  </div>
+</section>
+
+<section class="public-proof">
+  <div class="public-container public-proof-inner">
+    <span>MADE FOR THE DETAILS THAT MATTER</span>
+    <div><i class="bi bi-calculator"></i> Accurate totals</div>
+    <div><i class="bi bi-palette2"></i> Your brand</div>
+    <div><i class="bi bi-folder2-open"></i> Every quote in one place</div>
+  </div>
+</section>
+
+<section class="public-section public-container">
+  <div class="public-section-heading">
+    <span class="public-eyebrow">A BETTER WAY TO QUOTE</span>
+    <h2>Less formatting. More thoughtful work.</h2>
+    <p>From first draft to final approval, keep the process clear for you and your client.</p>
+  </div>
+  <div class="public-feature-grid grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <article class="public-feature-card">
+      <span class="public-feature-icon green"><i class="bi bi-list-check"></i></span>
+      <h3>Build with confidence</h3>
+      <p>Add services, quantities, discounts, and tax. Totals update as you work.</p>
+    </article>
+    <article class="public-feature-card">
+      <span class="public-feature-icon clay"><i class="bi bi-file-earmark-richtext"></i></span>
+      <h3>Present your work well</h3>
+      <p>Choose from six layouts, then add your company logo and signature.</p>
+    </article>
+    <article class="public-feature-card">
+      <span class="public-feature-icon olive"><i class="bi bi-people"></i></span>
+      <h3>Keep clients close</h3>
+      <p>Save client details and return to previous quotations whenever you need.</p>
+    </article>
+  </div>
+</section>
+
+<section class="public-bottom-cta">
+  <div class="public-container public-bottom-cta-inner flex flex-col items-start gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <div><span class="public-eyebrow">A GOOD PLACE TO START</span><h2>Make the next quote your best one yet.</h2></div>
+    <a class="public-cta public-cta-light" href="/register/">Set up your workspace <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>
+{% endblock %}

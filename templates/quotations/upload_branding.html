@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Logo &amp; Signature — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Logo &amp; Signature Upload{% endblock %}
+{% block page_id %}branding{% endblock %}
+
+{% block content %}
+{% include "components/stepper.html" %}
+
+<div class="page-header">
+  <div>
+    <h1>Brand Your Quotation</h1>
+    <p class="page-subtitle">Upload your company logo and authorised signature for <strong id="brandQuoteNum">QT-2026-1048</strong> (<span id="brandTemplateName">Modern</span> template).</p>
+  </div>
+  <div class="form-check form-switch m-0">
+    <input class="form-check-input" type="checkbox" role="switch" id="saveAsCompanyDefault" checked>
+    <label class="form-check-label small fw-semibold text-secondary" for="saveAsCompanyDefault">Save as Company Profile default</label>
+  </div>
+</div>
+
+<!-- Amber Warning Alerts for Missing Slots -->
+<div class="d-flex flex-column gap-2 mb-4" id="brandingWarnings"></div>
+
+<div class="row g-4 mb-4">
+  <!-- UPLOAD 1: COMPANY LOGO -->
+  <div class="col-lg-6">
+    <div class="saas-card h-100">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title">
+          <i class="bi bi-image text-primary"></i>
+          Company Logo
+        </h3>
+        <span class="badge bg-light text-secondary border" id="logoStatusPill">Not uploaded</span>
+      </div>
+      <div class="saas-card-body">
+        <!-- Empty Upload Zone -->
+        <div class="upload-zone" id="logoDropZone" role="button" tabindex="0" aria-label="Upload company logo">
+          <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="d-none">
+          <div class="upload-icon-circle"><i class="bi bi-cloud-arrow-up"></i></div>
+          <h6 class="fw-bold mb-1">Drag &amp; drop your company logo here</h6>
+          <p class="small text-muted mb-3">PNG, JPG, WEBP, or SVG up to 2 MB. Transparent PNG recommended.</p>
+          <button type="button" class="btn btn-sm btn-soft-primary" id="logoBrowseBtn">
+            <i class="bi bi-folder2-open"></i> Browse Files
+          </button>
+        </div>
+
+        <!-- Uploaded Preview State -->
+        <div id="logoPreviewWrap" class="d-none">
+          <div class="upload-preview-box mb-3">
+            <img id="logoPreviewImg" src="" alt="Company logo preview">
+          </div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="small text-muted" id="logoFileMeta">logo.png</div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-saas" id="logoReplaceBtn">
+                <i class="bi bi-arrow-repeat"></i> Replace
+              </button>
+              <button type="button" class="btn btn-sm btn-ghost-danger" id="logoRemoveBtn">
+                <i class="bi bi-trash3"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="invalid-feedback d-block mt-2" id="logoErrorMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD 2: AUTHORISED SIGNATURE -->
+  <div class="col-lg-6">
+    <div class="saas-card h-100">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title">
+          <i class="bi bi-pen text-primary"></i>
+          Authorised Signature
+        </h3>
+        <span class="badge bg-light text-secondary border" id="sigStatusPill">Not uploaded</span>
+      </div>
+      <div class="saas-card-body">
+        <!-- Empty Upload Zone -->
+        <div class="upload-zone" id="sigDropZone" role="button" tabindex="0" aria-label="Upload authorised signature">
+          <input type="file" id="sigFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="d-none">
+          <div class="upload-icon-circle"><i class="bi bi-vector-pen"></i></div>
+          <h6 class="fw-bold mb-1">Drag &amp; drop authorised signature</h6>
+          <p class="small text-muted mb-3">PNG, JPG, WEBP, or SVG up to 2 MB. Clean dark ink on white/transparent works best.</p>
+          <button type="button" class="btn btn-sm btn-soft-primary" id="sigBrowseBtn">
+            <i class="bi bi-folder2-open"></i> Browse Files
+          </button>
+        </div>
+
+        <!-- Uploaded Preview State -->
+        <div id="sigPreviewWrap" class="d-none">
+          <div class="upload-preview-box mb-3">
+            <img id="sigPreviewImg" src="" alt="Authorised signature preview">
+          </div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="small text-muted" id="sigFileMeta">signature.png</div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-saas" id="sigReplaceBtn">
+                <i class="bi bi-arrow-repeat"></i> Replace
+              </button>
+              <button type="button" class="btn btn-sm btn-ghost-danger" id="sigRemoveBtn">
+                <i class="bi bi-trash3"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="invalid-feedback d-block mt-2" id="sigErrorMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Live Placement Preview -->
+<div class="saas-card mb-4">
+  <div class="saas-card-header">
+    <h3 class="saas-card-title"><i class="bi bi-eye text-primary"></i>Live Document Placement Check</h3>
+    <span class="small text-muted">Shows how your logo and signature appear inside the selected template</span>
+  </div>
+  <div class="saas-card-body">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="p-3 rounded-3 border bg-light h-100">
+          <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing:0.05em;">Header Logo Placement</div>
+          <div id="miniLogoPlacement" class="bg-white border rounded-3 p-3 d-flex align-items-center justify-content-between"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 rounded-3 border bg-light h-100">
+          <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing:0.05em;">Footer Signature Placement</div>
+          <div id="miniSigPlacement" class="bg-white border rounded-3 p-3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 small text-muted">
+      <i class="bi bi-plug me-1"></i>Demo stores data URLs locally. Future Django backend endpoint: <code class="font-mono-code">POST /api/quotations/{id}/files/</code>.
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Action Bar -->
+<div class="sticky-action-bar">
+  <a href="/quotations/templates/" class="btn btn-outline-saas" id="brandBackBtn">
+    <i class="bi bi-arrow-left"></i> Back
+  </a>
+  <a href="/quotations/preview/" class="btn btn-primary-saas" id="brandPreviewBtn">
+    <span>Preview Quotation</span>
+    <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/branding.js' %}"></script>
+{% endblock %}

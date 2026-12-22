@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}QuoteFlow — Business Quotation Generator{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Create professional business quotations online with QuoteFlow. Manage clients, pricing, taxes, branding and quotation documents in one organized workspace.{% endblock %}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="QuoteFlow">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuoteFlow">
+  <meta property="og:title" content="{% block og_title %}QuoteFlow — Business Quotation Generator{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Create clear, professional business quotations and manage your client workflow with QuoteFlow.{% endblock %}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{% block twitter_title %}QuoteFlow — Business Quotation Generator{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Create clear, professional business quotations with QuoteFlow.{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% block canonical %}{% endblock %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuoteFlow",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "A business quotation generator for preparing, branding and managing professional quotations."
+  }
+  </script>
+  <!-- Tailwind CSS utilities (CDN for local preview; use the build setup documented in README for production). -->
+  <script>
+    tailwind = { config: { corePlugins: { preflight: false }, theme: { extend: { colors: { quote: { ink: '#17211d', green: '#1f6b50', paper: '#f7f8f5' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="public-site">
+  <header class="public-header sticky top-0 z-40 w-full">
+    <nav class="public-nav flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <a class="public-brand" href="/home/" aria-label="QuoteFlow home">
+        <span class="public-brand-mark"><i class="bi bi-file-earmark-check"></i></span>
+        <span>QuoteFlow</span>
+      </a>
+      <button class="public-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="publicNavLinks">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <div class="public-nav-links" id="publicNavLinks">
+        <a href="/home/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div class="public-nav-actions">
+        <a class="public-signin" href="/login/">Sign in</a>
+        <a class="public-cta" href="/register/">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="min-w-0 w-full">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="public-footer w-full">
+    <div class="public-footer-main grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="public-footer-about">
+        <a class="public-brand" href="/home/">
+          <span class="public-brand-mark"><i class="bi bi-file-earmark-check"></i></span>
+          <span>QuoteFlow</span>
+        </a>
+        <p>A calmer, clearer way to prepare business quotations.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div>
+        <h2>Your workspace</h2>
+        <a href="/login/">Sign in</a>
+        <a href="/register/">Create an account</a>
+      </div>
+    </div>
+    <div class="public-footer-bottom">
+      <span>&copy; 2026 QuoteFlow</span>
+      <span>Frontend preview · Workspace data stays in this browser</span>
+    </div>
+  </footer>
+  <script src="/static/js/public.js" defer></script>
+</body>
+</html>

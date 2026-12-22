@@ -1,0 +1,71 @@
+<header class="app-navbar">
+  <div class="navbar-left">
+    <button type="button" class="icon-btn icon-btn-bordered d-lg-none" id="mobileMenuBtn" aria-label="Open navigation">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+    <div class="min-w-0">
+      <div class="d-flex align-items-center gap-2">
+        <h2 class="navbar-title" id="navbarPageTitle">{% block navbar_title %}Workspace{% endblock %}</h2>
+      </div>
+      <div class="navbar-breadcrumb d-none d-sm-flex" id="navbarBreadcrumb">
+        <span>QuoteFlow AI</span>
+        <i class="bi bi-chevron-right" style="font-size:9px;"></i>
+        <span id="navbarCrumbCurrent">Overview</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <!-- Global Search -->
+    <div class="nav-search-wrap d-none d-md-block">
+      <i class="bi bi-search"></i>
+      <input type="search" class="nav-search-input" id="globalSearchInput" placeholder="Search quotations..." aria-label="Search quotations">
+      <span class="nav-search-kbd">⌘K</span>
+    </div>
+
+    <!-- AI Assistant Toggle -->
+    <button type="button" class="btn-ai-toggle" id="navbarAiBtn" aria-label="Open AI Assistant">
+      <i class="bi bi-stars"></i>
+      <span class="ai-label-text">AI Assistant</span>
+    </button>
+
+    <!-- Notifications Dropdown -->
+    <div class="dropdown">
+      <button type="button" class="icon-btn icon-btn-bordered" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications" id="notifToggleBtn">
+        <i class="bi bi-bell"></i>
+        <span class="notif-badge" id="notifUnreadDot"></span>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end notif-dropdown">
+        <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-light">
+          <span class="fw-bold" style="font-size:13px;">Notifications</span>
+          <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" style="font-size:11.5px;" id="markAllReadBtn">Mark all read</button>
+        </div>
+        <div id="notificationsList" style="max-height:300px;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Help Button -->
+    <button type="button" class="icon-btn icon-btn-bordered d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="Help">
+      <i class="bi bi-question-lg"></i>
+    </button>
+
+    <!-- Profile Dropdown -->
+    <div class="dropdown">
+      <button type="button" class="border-0 bg-transparent p-0 d-inline-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu">
+        <span class="avatar-circle avatar-sm" id="navbarUserInitials">AM</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm border" style="border-radius:12px;font-size:13px;min-width:210px;">
+        <li class="px-3 py-2 border-bottom">
+          <div class="fw-semibold text-dark" id="navbarUserName" data-auth-user-name>Aarav Mehta</div>
+          <div class="small text-muted" id="navbarUserEmail" data-auth-user-email>aarav@northstardigital.io</div>
+        </li>
+        <li><a class="dropdown-item mt-1" href="/company-profile/"><i class="bi bi-building me-2"></i>Company Profile</a></li>
+        <li><a class="dropdown-item" href="/quotations/create/"><i class="bi bi-plus-circle me-2"></i>New Quotation</a></li>
+        <li><a class="dropdown-item" href="/settings/"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#helpModal"><i class="bi bi-life-preserver me-2"></i>Keyboard Shortcuts &amp; Help</button></li>
+        <li><button class="dropdown-item text-danger" type="button" data-auth-logout><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></li>
+      </ul>
+    </div>
+  </div>
+</header>

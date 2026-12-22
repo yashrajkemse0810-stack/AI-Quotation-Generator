@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Settings — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Settings{% endblock %}
+{% block page_id %}settings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Workspace Settings</h1>
+    <p class="page-subtitle">Configure numbering preferences and manage demo data.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-12">
+    <!-- General Preferences -->
+    <div class="saas-card mb-4">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title"><i class="bi bi-sliders text-primary"></i>Quotation Numbering</h3>
+      </div>
+      <div class="saas-card-body">
+        <form id="settingsForm">
+          <div class="mb-3">
+            <label class="form-label" for="setPrefix">Number Prefix</label>
+            <input type="text" class="form-control font-mono-code" id="setPrefix" placeholder="QT-2026-">
+            <div class="form-hint">Next auto-generated number: <strong class="font-mono-code" id="setNextPreview">QT-2026-1049</strong></div>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="setAutoSave" checked>
+            <label class="form-check-label small fw-medium" for="setAutoSave">Enable browser-side draft persistence</label>
+          </div>
+          <button type="submit" class="btn btn-primary-saas btn-sm">
+            <i class="bi bi-check2"></i> Save Preferences
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Demo Data Controls -->
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h3 class="saas-card-title"><i class="bi bi-database text-primary"></i>Demo Data Management</h3>
+      </div>
+      <div class="saas-card-body">
+        <p class="small text-muted">All quotations, clients, edits, and chat messages currently live inside your browser&rsquo;s <code class="font-mono-code">localStorage</code>.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-saas btn-sm" id="exportJsonBtn">
+            <i class="bi bi-download"></i> Export JSON Backup
+          </button>
+          <button type="button" class="btn btn-ghost-danger btn-sm border" id="settingsResetBtn">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset Sample Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages.js' %}"></script>
+{% endblock %}

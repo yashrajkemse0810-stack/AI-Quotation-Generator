@@ -1,0 +1,587 @@
+/* ============================================================================
+   QuoteFlow AI — 4 Distinct A4 Quotation Document Templates
+   Classic | Modern | Minimal | Bold
+   ============================================================================ */
+
+.qdoc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  width: 100%;
+  min-height: 1123px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.qdoc * {
+  box-sizing: border-box;
+}
+
+.qdoc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.qdoc-table td, .qdoc-table th {
+  font-variant-numeric: tabular-nums;
+}
+
+.qdoc-logo-img {
+  max-height: 60px;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+}
+
+.qdoc-sig-img {
+  max-height: 58px;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.qdoc-logo-placeholder {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  display: inline-block;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   TEMPLATE 1: CLASSIC
+   Clean black and white, single-column traditional business layout
+   ============================================================ */
+.qdoc-classic {
+  padding: 48px 52px;
+  color: #111111;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.qdoc-classic .classic-header {
+  border-bottom: 2px solid #111111;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.qdoc-classic .classic-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.qdoc-classic .classic-doc-title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #000000;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+.qdoc-classic .classic-company-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #000;
+  margin: 6px 0 4px;
+}
+
+.qdoc-classic .classic-meta-box {
+  border: 1px solid #111111;
+  margin-bottom: 22px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+}
+
+.qdoc-classic .classic-section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #444;
+  border-bottom: 1px solid #222;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.qdoc-classic .qdoc-table {
+  font-family: 'Inter', sans-serif;
+  margin: 18px 0;
+  border: 1px solid #111111;
+}
+
+.qdoc-classic .qdoc-table thead th {
+  background: #111111;
+  color: #ffffff;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 10px;
+  text-align: left;
+}
+
+.qdoc-classic .qdoc-table tbody td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #d4d4d4;
+  border-right: 1px solid #e5e5e5;
+  vertical-align: top;
+}
+
+.qdoc-classic .qdoc-table tbody td:last-child {
+  border-right: none;
+}
+
+.qdoc-classic .classic-totals {
+  margin-left: auto;
+  width: 300px;
+  border: 1px solid #111111;
+  font-family: 'Inter', sans-serif;
+}
+
+.qdoc-classic .classic-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 12px;
+}
+
+.qdoc-classic .classic-totals-row.grand {
+  background: #111111;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14.5px;
+  border-bottom: none;
+  padding: 11px 14px;
+}
+
+.qdoc-classic .classic-notes {
+  margin-top: 24px;
+  border-top: 1px solid #111111;
+  padding-top: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+}
+
+.qdoc-classic .classic-footer {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ============================================================
+   TEMPLATE 2: MODERN
+   Coloured header bar, logo top right, modern typography
+   ============================================================ */
+.qdoc-modern {
+  font-family: 'Inter', sans-serif;
+}
+
+.qdoc-modern .modern-header {
+  background: linear-gradient(125deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+  color: #ffffff;
+  padding: 36px 46px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.qdoc-modern .modern-doc-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.qdoc-modern .modern-doc-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.qdoc-modern .modern-logo-box {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.qdoc-modern .modern-body {
+  padding: 30px 46px 40px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.qdoc-modern .modern-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: #f5f3ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.qdoc-modern .modern-strip-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4f46e5;
+}
+
+.qdoc-modern .modern-strip-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.qdoc-modern .modern-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+
+.qdoc-modern .modern-party-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7c3aed;
+  margin-bottom: 6px;
+}
+
+.qdoc-modern .qdoc-table thead th {
+  background: #eef2ff;
+  color: #312e81;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 11px 10px;
+  border-bottom: 2px solid #4f46e5;
+}
+
+.qdoc-modern .qdoc-table tbody td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.qdoc-modern .qdoc-table tbody tr:nth-child(even) {
+  background: #fafafe;
+}
+
+.qdoc-modern .modern-totals {
+  width: 310px;
+  margin-left: auto;
+  margin-top: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qdoc-modern .modern-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.qdoc-modern .modern-totals-row.grand {
+  background: linear-gradient(125deg, #4f46e5 0%, #7c3aed 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 16px;
+}
+
+.qdoc-modern .modern-footer {
+  margin-top: auto;
+  padding-top: 26px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+/* ============================================================
+   TEMPLATE 3: MINIMAL
+   Plenty of whitespace, thin separators, elegant & simple
+   ============================================================ */
+.qdoc-minimal {
+  padding: 58px 56px 48px;
+  font-family: 'Inter', sans-serif;
+  color: #1f2937;
+}
+
+.qdoc-minimal .minimal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 30px;
+}
+
+.qdoc-minimal .minimal-doc-title {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: #111827;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.qdoc-minimal .minimal-meta-row {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.qdoc-minimal .minimal-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.qdoc-minimal .minimal-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 34px;
+}
+
+.qdoc-minimal .qdoc-table thead th {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6b7280;
+  padding: 10px 6px;
+  border-bottom: 1px solid #111827;
+}
+
+.qdoc-minimal .qdoc-table tbody td {
+  padding: 13px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+.qdoc-minimal .minimal-totals {
+  width: 280px;
+  margin-left: auto;
+  margin-top: 22px;
+}
+
+.qdoc-minimal .minimal-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.qdoc-minimal .minimal-totals-row.grand {
+  border-top: 1px solid #111827;
+  margin-top: 8px;
+  padding-top: 12px;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.qdoc-minimal .minimal-notes {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  font-size: 11.5px;
+  color: #4b5563;
+}
+
+.qdoc-minimal .minimal-footer {
+  margin-top: auto;
+  padding-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ============================================================
+   TEMPLATE 4: BOLD
+   Strong accent colours, large prominent grand total, distinctive
+   ============================================================ */
+.qdoc-bold {
+  font-family: 'Inter', sans-serif;
+  color: #0f172a;
+}
+
+.qdoc-bold .bold-accent-bar {
+  height: 12px;
+  background: linear-gradient(90deg, #0f172a 0%, #4f46e5 60%, #7c3aed 100%);
+}
+
+.qdoc-bold .bold-hero {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 32px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.qdoc-bold .bold-doc-title {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1;
+}
+
+.qdoc-bold .bold-grand-card {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  padding: 16px 24px;
+  border-radius: 12px;
+  text-align: right;
+  min-width: 220px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.qdoc-bold .bold-grand-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.qdoc-bold .bold-grand-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qdoc-bold .bold-body {
+  padding: 28px 44px 38px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.qdoc-bold .bold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.9fr;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.qdoc-bold .bold-info-card {
+  background: #f8fafc;
+  border-left: 4px solid #4f46e5;
+  padding: 12px 15px;
+  border-radius: 0 8px 8px 0;
+}
+
+.qdoc-bold .bold-info-card.dark-border {
+  border-left-color: #0f172a;
+}
+
+.qdoc-bold .bold-info-card.violet-border {
+  border-left-color: #7c3aed;
+}
+
+.qdoc-bold .qdoc-table thead th {
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 11px 10px;
+}
+
+.qdoc-bold .qdoc-table tbody td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.qdoc-bold .bold-totals-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.qdoc-bold .bold-totals-box {
+  width: 310px;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qdoc-bold .bold-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.qdoc-bold .bold-totals-row.grand {
+  background: #0f172a;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  border-bottom: none;
+  padding: 12px 14px;
+}
+
+.qdoc-bold .bold-footer {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 3px solid #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}

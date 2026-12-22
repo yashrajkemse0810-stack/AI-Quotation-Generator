@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Quotation — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Create Quotation{% endblock %}
+{% block page_id %}create{% endblock %}
+
+{% block content %}
+{% include "components/stepper.html" %}
+
+<div class="page-header">
+  <div>
+    <h1>Create New Quotation</h1>
+    <p class="page-subtitle">Fill in details, add line items with instant calculations, then pick a branded template.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-soft-primary btn-sm" id="formOpenAiBtn">
+      <i class="bi bi-stars"></i> Edit with AI
+    </button>
+    <span class="status-badge status-draft" id="formStatusBadge">Draft</span>
+  </div>
+</div>
+
+<form id="quotationForm" novalidate>
+  <!-- SECTION A: QUOTATION DETAILS -->
+  <div class="saas-card mb-4">
+    <div class="saas-card-header">
+      <h3 class="saas-card-title">
+        <span class="section-letter">A</span>
+        Quotation Details
+      </h3>
+      <button type="button" class="btn btn-sm btn-outline-saas" id="regenNumberBtn">
+        <i class="bi bi-arrow-clockwise"></i> Regenerate #
+      </button>
+    </div>
+    <div class="saas-card-body">
+      <div class="row g-3">
+        <div class="col-md-4 col-lg-3">
+          <label class="form-label" for="quoteNumber">Quotation Number<span class="req">*</span></label>
+          <input type="text" class="form-control font-mono-code" id="quoteNumber" required placeholder="QT-2026-1049">
+          <div class="invalid-feedback">Quotation number is required.</div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <label class="form-label" for="issueDate">Issue Date<span class="req">*</span></label>
+          <input type="date" class="form-control" id="issueDate" required>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <label class="form-label" for="validUntil">Due Date<span class="req">*</span></label>
+          <input type="date" class="form-control" id="validUntil" required>
+          <div class="invalid-feedback">Due date must be on or after issue date.</div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <label class="form-label" for="currency">Currency</label>
+          <select class="form-select" id="currency" required>
+            <option value="USD">USD — US Dollar ($)</option>
+            <option value="EUR">EUR — Euro (€)</option>
+            <option value="INR">INR — Indian Rupee (₹)</option>
+            <option value="GBP">GBP — British Pound (£)</option>
+          </select>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label" for="reference">Reference / PO Number</label>
+          <input type="text" class="form-control" id="reference" placeholder="e.g. PO-2026-441">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION B & C SIDE BY SIDE -->
+  <div class="row g-4 mb-4">
+    <!-- SECTION B: COMPANY DETAILS -->
+    <div class="col-lg-6">
+      <div class="saas-card h-100">
+        <div class="saas-card-header">
+          <h3 class="saas-card-title">
+            <span class="section-letter">B</span>
+            Company Details
+          </h3>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-soft-primary" id="prefillCompanyBtn">
+              <i class="bi bi-building-check"></i> Prefill Profile
+            </button>
+            <a href="/company-profile/" class="btn btn-sm btn-outline-saas" title="Edit saved company profile">
+              <i class="bi bi-pencil"></i>
+            </a>
+          </div>
+        </div>
+        <div class="saas-card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="companyName">Company Name<span class="req">*</span></label>
+              <input type="text" class="form-control" id="companyName" required placeholder="Your registered business name">
+              <div class="invalid-feedback">Company name is required.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="companyAddress">Address<span class="req">*</span></label>
+              <textarea class="form-control" id="companyAddress" rows="2" required placeholder="Street, city, state, postal code, country"></textarea>
+              <div class="invalid-feedback">Company address is required.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="companyEmail">Email<span class="req">*</span></label>
+              <input type="email" class="form-control" id="companyEmail" required placeholder="billing@company.com">
+              <div class="invalid-feedback">Enter a valid company email.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="companyPhone">Phone</label>
+              <input type="tel" class="form-control" id="companyPhone" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="companyTaxId">Tax / GST ID</label>
+              <input type="text" class="form-control font-mono-code" id="companyTaxId" placeholder="GSTIN / VAT / EIN">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION C: CLIENT DETAILS -->
+    <div class="col-lg-6">
+      <div class="saas-card h-100">
+        <div class="saas-card-header">
+          <h3 class="saas-card-title">
+            <span class="section-letter">C</span>
+            Client Details
+          </h3>
+          <select class="form-select form-select-sm" id="clientQuickSelect" style="max-width:210px;" aria-label="Choose saved client">
+            <option value="">Quick-fill saved client...</option>
+          </select>
+        </div>
+        <div class="saas-card-body">
+          <div class="row g-3">
+            <div class="col-sm-7">
+              <label class="form-label" for="clientName">Client Name<span class="req">*</span></label>
+              <input type="text" class="form-control" id="clientName" required placeholder="Company or organization name">
+              <div class="invalid-feedback">Client name is required.</div>
+            </div>
+            <div class="col-sm-5">
+              <label class="form-label" for="clientContact">Contact Person</label>
+              <input type="text" class="form-control" id="clientContact" placeholder="Full name">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="clientAddress">Address<span class="req">*</span></label>
+              <textarea class="form-control" id="clientAddress" rows="2" required placeholder="Client billing address"></textarea>
+              <div class="invalid-feedback">Client address is required.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="clientEmail">Email</label>
+              <input type="email" class="form-control" id="clientEmail" placeholder="client@organization.com">
+              <div class="invalid-feedback">Enter a valid client email if provided.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="clientPhone">Phone</label>
+              <input type="tel" class="form-control" id="clientPhone" placeholder="+1 (555) 123-4567">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION D: LINE ITEMS -->
+  <div class="saas-card mb-4">
+    <div class="saas-card-header flex-wrap gap-2">
+      <div>
+        <h3 class="saas-card-title">
+          <span class="section-letter">D</span>
+          Line Items &amp; Pricing
+        </h3>
+        <div class="small text-muted mt-1">Drag the grip handle or use arrow buttons to reorder. Totals recalculate instantaneously.</div>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-soft-primary" id="addLineItemBtn">
+          <i class="bi bi-plus-circle"></i> Add Item
+        </button>
+      </div>
+    </div>
+
+    <div class="line-items-wrap">
+      <table class="line-items-table">
+        <thead>
+          <tr>
+            <th style="width:46px;" class="text-center">#</th>
+            <th style="min-width:250px;">Item Description</th>
+            <th style="width:92px;" class="text-center">Qty</th>
+            <th style="width:130px;" class="text-end">Unit Price</th>
+            <th style="width:96px;" class="text-end">Discount %</th>
+            <th style="width:92px;" class="text-end">GST / Tax %</th>
+            <th style="width:145px;" class="text-end">Line Total</th>
+            <th style="width:118px;" class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="lineItemsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="saas-card-body border-top">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <button type="button" class="btn btn-outline-saas btn-sm" id="addLineItemBottomBtn">
+            <i class="bi bi-plus-lg"></i> Add Another Line Item
+          </button>
+          <div class="mt-3 p-3 rounded-3" style="background:var(--bg-surface-muted);border:1px solid var(--border-subtle);font-size:12px;color:var(--text-secondary);">
+            <div class="fw-semibold text-dark mb-1"><i class="bi bi-calculator me-1 text-primary"></i>Calculation Formula</div>
+            <div>Line total before tax = <span class="font-mono-code">Qty × Unit Price × (1 − Discount% / 100)</span></div>
+            <div>GST / tax = <span class="font-mono-code">Discounted Line Amount × GST% / 100</span></div>
+            <div>Grand total = <span class="font-mono-code">Sum(Discounted Amounts) + Sum(Tax Amounts)</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="totals-summary-box">
+            <div class="totals-row">
+              <span>Subtotal</span>
+              <strong id="summarySubtotal">$0.00</strong>
+            </div>
+            <div class="totals-row">
+              <span>Discount Total</span>
+              <strong class="text-success" id="summaryDiscount">−$0.00</strong>
+            </div>
+            <div class="totals-row" style="font-size:12px;color:var(--text-muted);">
+              <span>Taxable Amount (Before GST)</span>
+              <span class="tabular-nums fw-semibold" id="summaryTaxable">$0.00</span>
+            </div>
+            <div class="totals-row">
+              <span>GST / Tax Total</span>
+              <strong id="summaryTax">$0.00</strong>
+            </div>
+            <div class="totals-row grand-total">
+              <span>Grand Total</span>
+              <strong id="summaryGrandTotal">$0.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION E: NOTES AND TERMS -->
+  <div class="saas-card mb-4">
+    <div class="saas-card-header">
+      <h3 class="saas-card-title">
+        <span class="section-letter">E</span>
+        Notes &amp; Terms
+      </h3>
+      <button type="button" class="btn btn-sm btn-outline-saas" id="restoreDefaultTermsBtn">
+        <i class="bi bi-arrow-counterclockwise"></i> Use Company Defaults
+      </button>
+    </div>
+    <div class="saas-card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="paymentTerms">Payment Terms</label>
+          <textarea class="form-control" id="paymentTerms" rows="3" placeholder="e.g. 50% advance upon acceptance, 50% Net 15 after delivery."></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="deliveryTimeline">Delivery Timeline</label>
+          <textarea class="form-control" id="deliveryTimeline" rows="3" placeholder="e.g. 4–6 weeks from project kickoff."></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="additionalNotes">Additional Notes</label>
+          <textarea class="form-control" id="additionalNotes" rows="3" placeholder="Helpful context for your client..."></textarea>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <label class="form-label mb-0" for="termsConditions">Terms &amp; Conditions</label>
+            <div class="d-flex flex-wrap gap-2">
+              <select class="form-select form-select-sm" id="termsLibrarySelect" aria-label="Choose saved terms" style="max-width:210px;">
+                <option value="">Saved terms library...</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-outline-saas" id="loadTermsBtn"><i class="bi bi-download"></i> Load</button>
+              <button type="button" class="btn btn-sm btn-outline-saas" id="saveTermsBtn"><i class="bi bi-bookmark-plus"></i> Save terms</button>
+            </div>
+          </div>
+          <textarea class="form-control mt-2" id="termsConditions" rows="3" placeholder="Validity, scope changes, warranties, IP transfer..."></textarea>
+          <div class="form-text">Save reusable terms here and load them into future quotations.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sticky Action Bar -->
+  <div class="sticky-action-bar">
+    <div class="d-flex align-items-center gap-3">
+      <a href="/" class="btn btn-outline-saas">
+        <i class="bi bi-x-lg"></i> Cancel
+      </a>
+      <span class="small text-muted d-none d-md-inline" id="draftSavedIndicator">
+        <i class="bi bi-cloud-check me-1 text-success"></i>Auto-saves locally as draft
+      </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-none d-sm-flex align-items-center gap-2 me-2 pe-3 border-end">
+        <span class="small text-muted">Total:</span>
+        <strong class="tabular-nums text-primary fs-6" id="stickyGrandTotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn btn-outline-saas" id="saveDraftBtn">
+        <i class="bi bi-floppy"></i> Save Draft
+      </button>
+      <button type="submit" class="btn btn-primary-saas" id="nextTemplateBtn">
+        <span>Next: Choose Template</span>
+        <i class="bi bi-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/quotation.js' %}"></script>
+{% endblock %}

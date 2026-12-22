@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Dashboard{% endblock %}
+{% block page_id %}dashboard{% endblock %}
+
+{% block content %}
+<!-- Welcome Header -->
+<div class="page-header">
+  <div>
+    <h1>Welcome back, <span id="welcomeUserFirst">Aarav</span></h1>
+    <p class="page-subtitle">Manage your quotations, track approvals, and generate branded A4 proposals with AI assistance.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-outline-saas" id="dashOpenAiBtn">
+      <i class="bi bi-stars text-primary"></i>
+      <span>Try AI Assistant</span>
+    </button>
+    <a href="/quotations/create/?new=1" class="btn btn-primary-saas">
+      <i class="bi bi-plus-lg"></i>
+      <span>Create New Quotation</span>
+    </a>
+  </div>
+</div>
+
+<!-- KPI Statistics Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="saas-card saas-card-hover kpi-card h-100">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="kpi-icon" style="background:#eef2ff;color:#4f46e5;">
+          <i class="bi bi-file-earmark-text"></i>
+        </span>
+        <span class="badge rounded-pill" style="background:#f5f3ff;color:#6d28d9;font-size:11px;">All Time</span>
+      </div>
+      <div class="kpi-label">Total Quotations</div>
+      <div class="kpi-value" id="kpiTotal">0</div>
+      <div class="kpi-meta"><i class="bi bi-layers text-primary"></i><span id="kpiTotalMeta">Across 4 currencies</span></div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="saas-card saas-card-hover kpi-card h-100">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="kpi-icon" style="background:#f1f5f9;color:#475569;">
+          <i class="bi bi-pencil-square"></i>
+        </span>
+        <span class="badge rounded-pill bg-light text-secondary border" style="font-size:11px;">In Progress</span>
+      </div>
+      <div class="kpi-label">Draft Quotations</div>
+      <div class="kpi-value" id="kpiDraft">0</div>
+      <div class="kpi-meta"><i class="bi bi-clock text-muted"></i>Ready to edit &amp; send</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="saas-card saas-card-hover kpi-card h-100">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="kpi-icon" style="background:#eef2ff;color:#4338ca;">
+          <i class="bi bi-send"></i>
+        </span>
+        <span class="badge rounded-pill" style="background:#eef2ff;color:#4338ca;font-size:11px;">Awaiting</span>
+      </div>
+      <div class="kpi-label">Sent Quotations</div>
+      <div class="kpi-value" id="kpiSent">0</div>
+      <div class="kpi-meta"><i class="bi bi-envelope-open text-primary"></i>Shared with clients</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="saas-card saas-card-hover kpi-card h-100">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="kpi-icon" style="background:#ecfdf5;color:#059669;">
+          <i class="bi bi-check-circle"></i>
+        </span>
+        <span class="badge rounded-pill" style="background:#ecfdf5;color:#047857;font-size:11px;" id="kpiWinRateBadge">0% win</span>
+      </div>
+      <div class="kpi-label">Accepted Quotations</div>
+      <div class="kpi-value" id="kpiAccepted">0</div>
+      <div class="kpi-meta"><i class="bi bi-graph-up-arrow text-success"></i><span id="kpiRejectedMeta">0 rejected</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Workflow Strip -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="saas-card h-100 p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="background:linear-gradient(125deg, #0f172a 0%, #312e81 65%, #4f46e5 100%);color:#fff;border:none;">
+      <div>
+        <div class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill mb-2" style="background:rgba(255,255,255,0.14);font-size:11px;font-weight:600;">
+          <i class="bi bi-stars"></i> 4-Step Quotation Builder
+        </div>
+        <h5 class="fw-bold mb-1">Turn client requirements into an executive-ready A4 quote</h5>
+        <p class="mb-0" style="color:rgba(255,255,255,0.8);font-size:13px;">Calculate discounts and taxes, choose from six layouts, add your branding, and export a PDF.</p>
+      </div>
+      <div class="d-flex flex-column gap-2 flex-shrink-0">
+        <a href="/quotations/create/?new=1" class="btn bg-white text-dark fw-bold px-4">
+          <i class="bi bi-plus-circle text-primary"></i> Start Quotation
+        </a>
+        <a href="/quotations/templates/" class="btn btn-sm text-white" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);">
+          Explore Templates
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="saas-card h-100 p-4 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="fw-bold" style="font-size:14px;">Recent Activity</span>
+          <span class="badge bg-light text-muted border" style="font-size:10.5px;">Live Demo</span>
+        </div>
+        <div id="dashPipelineBars" class="d-flex flex-column gap-2 mt-3"></div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+        <span class="small text-muted">Active workspace currency</span>
+        <span class="fw-bold small text-primary" id="dashDefaultCurrency">USD</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Quotations Table Card -->
+<div class="saas-card">
+  <div class="saas-card-header flex-wrap gap-3">
+    <div>
+      <h3 class="saas-card-title">Recent Quotations</h3>
+      <div class="small text-muted mt-1">Search, filter by status, preview, edit, or change status directly.</div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="position-relative">
+        <i class="bi bi-search position-absolute text-muted" style="left:11px;top:50%;transform:translateY(-50%);font-size:13px;"></i>
+        <input type="search" class="form-control form-control-sm" id="tableSearchInput" placeholder="Search quote # or client..." style="padding-left:32px;width:210px;">
+      </div>
+      <select class="form-select form-select-sm" id="currencyFilterSelect" style="width:130px;" aria-label="Filter by currency">
+        <option value="ALL">All Currencies</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="GBP">GBP (£)</option>
+      </select>
+      <a href="/quotations/" class="btn btn-sm btn-soft-primary">View All</a>
+    </div>
+  </div>
+
+  <!-- Status Filter Bar -->
+  <div class="px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:var(--bg-surface-muted);">
+    <div class="filter-pills" id="statusFilterPills">
+      <button type="button" class="filter-pill active" data-status="ALL">All <span class="pill-count" data-count="ALL">0</span></button>
+      <button type="button" class="filter-pill" data-status="DRAFT">Draft <span class="pill-count" data-count="DRAFT">0</span></button>
+      <button type="button" class="filter-pill" data-status="SENT">Sent <span class="pill-count" data-count="SENT">0</span></button>
+      <button type="button" class="filter-pill" data-status="ACCEPTED">Accepted <span class="pill-count" data-count="ACCEPTED">0</span></button>
+      <button type="button" class="filter-pill" data-status="REJECTED">Rejected <span class="pill-count" data-count="REJECTED">0</span></button>
+    </div>
+    <div class="small text-muted" id="tableResultSummary">Showing 0 quotations</div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="saas-table">
+      <thead>
+        <tr>
+          <th>Quotation #</th>
+          <th>Client</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th class="text-end">Amount</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="quotationsTableBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Quotation Preview — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Preview &amp; Submission{% endblock %}
+{% block page_id %}preview{% endblock %}
+
+{% block content %}
+{% include "components/stepper.html" %}
+
+<!-- Action Header -->
+<div class="page-header no-print">
+  <div>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <h1 id="previewHeading">QT-2026-1048</h1>
+      <span id="previewStatusBadge"></span>
+    </div>
+    <p class="page-subtitle">Review the final A4 document before exporting a PDF or submitting to your client.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="/quotations/edit/" class="btn btn-outline-saas" id="previewEditBtn">
+      <i class="bi bi-pencil-square"></i> Edit
+    </a>
+    <button type="button" class="btn btn-outline-saas" id="previewPrintBtn">
+      <i class="bi bi-printer"></i> Print
+    </button>
+    <button type="button" class="btn btn-soft-primary" id="previewDownloadPdfBtn">
+      <i class="bi bi-file-earmark-pdf"></i> Download PDF
+    </button>
+    <button type="button" class="btn btn-success-saas" id="previewSubmitBtn">
+      <i class="bi bi-send-check"></i> Submit Quotation
+    </button>
+  </div>
+</div>
+
+<!-- Submitted Banner (shown when status is SENT) -->
+<div class="alert d-none border-0 shadow-sm mb-3 no-print" id="submittedBanner" style="background:#ecfdf5;color:#065f46;border-radius:14px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-check-circle-fill fs-5 text-success"></i>
+      <div>
+        <strong>Quotation submitted!</strong> Status updated to <span class="badge bg-success">SENT</span> locally.
+        <span class="small d-block">Need revisions? Click <strong>Edit</strong> anytime to reopen this quotation.</span>
+      </div>
+    </div>
+    <a href="/" class="btn btn-sm btn-outline-success">Back to Dashboard</a>
+  </div>
+</div>
+
+<!-- Template Quick Switch & Demo PDF Notice -->
+<div class="saas-card px-4 py-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-3 no-print">
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <span class="small fw-semibold text-muted me-1">Template:</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Quick switch template" id="previewTplSwitch">
+      <button type="button" class="btn btn-outline-saas" data-tpl="classic">Classic</button>
+      <button type="button" class="btn btn-outline-saas" data-tpl="modern">Modern</button>
+      <button type="button" class="btn btn-outline-saas" data-tpl="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-saas" data-tpl="bold">Bold</button>
+      <button type="button" class="btn btn-outline-saas" data-tpl="corporate">Corporate</button>
+      <button type="button" class="btn btn-outline-saas" data-tpl="creative">Creative</button>
+    </div>
+  </div>
+  <div class="small text-muted">
+    <i class="bi bi-info-circle me-1 text-primary"></i>
+    Client-side demo PDF export (<code class="font-mono-code">html2pdf.js</code>). Django endpoint: <code class="font-mono-code">GET /api/quotations/{id}/export/</code>.
+  </div>
+</div>
+
+<!-- A4 Quotation Canvas -->
+<div class="a4-canvas-bg">
+  <div class="a4-paper" id="a4DocumentSheet"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Client-side PDF library for frontend demonstration only -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="{% static 'js/preview.js' %}"></script>
+{% endblock %}

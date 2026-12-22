@@ -1,0 +1,64 @@
+<!-- Floating AI Assistant Trigger -->
+<button type="button" class="ai-fab no-print" id="aiFabBtn" aria-label="Open AI Quotation Assistant">
+  <span class="ai-spark"><i class="bi bi-stars"></i></span>
+  <span class="ai-fab-label">Ask AI Assistant</span>
+</button>
+
+<!-- Persistent AI Chat Assistant Drawer -->
+<aside class="ai-drawer no-print" id="aiDrawer" aria-label="AI Quotation Assistant" aria-hidden="true">
+  <div class="ai-drawer-header">
+    <div class="d-flex align-items-center gap-2">
+      <span class="ai-avatar assistant" style="width:36px;height:36px;"><i class="bi bi-stars fs-6"></i></span>
+      <div>
+        <div class="fw-bold" style="font-size:14.5px;color:var(--text-primary);line-height:1.15;">QuoteFlow AI Assistant</div>
+        <div class="d-flex align-items-center gap-1" style="font-size:11.5px;color:var(--text-muted);">
+          <span class="d-inline-block rounded-circle" style="width:6px;height:6px;background:#7c3aed;"></span>
+          <span id="aiActiveQuoteLabel">Ready • Local AI Assistant</span>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-1">
+      <button type="button" class="icon-btn" id="aiClearChatBtn" title="Clear chat history" aria-label="Clear chat">
+        <i class="bi bi-trash3"></i>
+      </button>
+      <button type="button" class="icon-btn" id="aiCloseBtn" title="Close AI Assistant" aria-label="Close AI Assistant">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Honest Demo Disclaimer -->
+  <div class="ai-context-bar">
+    <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+    <span><strong>Local Assistant Mode:</strong> Supported quotation edits apply instantly and save in this browser. Real Groq AI runs server-side via <code class="font-mono-code">POST /api/quotations/{id}/chat/</code>.</span>
+  </div>
+
+  <!-- Chat Messages Stream -->
+  <div class="ai-messages" id="aiMessages"></div>
+
+  <!-- Suggested Prompt Chips -->
+  <div class="ai-chips" id="aiChips">
+    <button type="button" class="ai-chip" data-prompt="Add 10% discount to line 2">Add 10% discount to line 2</button>
+    <button type="button" class="ai-chip" data-prompt="Change currency to EUR">Change currency to EUR</button>
+    <button type="button" class="ai-chip" data-prompt="Add a new line item">Add a new line item</button>
+    <button type="button" class="ai-chip" data-prompt="Update the client name to Vertex Global">Update client name</button>
+    <button type="button" class="ai-chip" data-prompt="Change payment terms to 50% upfront, 50% on delivery">Change payment terms</button>
+    <button type="button" class="ai-chip" data-prompt="Remove line item 2">Remove line item 2</button>
+    <button type="button" class="ai-chip" data-prompt="Switch template to Bold">Switch to Bold template</button>
+  </div>
+
+  <!-- Message Input Form -->
+  <form class="ai-input-wrap" id="aiChatForm">
+    <textarea
+      class="form-control"
+      id="aiChatInput"
+      rows="1"
+      placeholder="Ask AI to edit this quotation..."
+      style="resize:none;max-height:110px;border-radius:10px;"
+      aria-label="Message AI Assistant"
+    ></textarea>
+    <button type="submit" class="btn btn-primary-saas" id="aiSendBtn" style="height:40px;width:42px;padding:0;flex-shrink:0;" aria-label="Send message">
+      <i class="bi bi-send-fill"></i>
+    </button>
+  </form>
+</aside>

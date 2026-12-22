@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}QuoteFlow AI — Quotation Generator{% endblock %}</title>
+  <meta name="description" content="QuoteFlow quotation workspace for creating and managing business quotations.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f7f8fc">
+
+  <!-- Typography: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <!-- Tailwind CSS utilities (CDN for local preview; use the build setup documented in README for production). -->
+  <script>
+    tailwind = { config: { corePlugins: { preflight: false }, theme: { extend: { colors: { quote: { ink: '#17211d', green: '#1f6b50', paper: '#f7f8f5' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Application Styles -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/templates_doc.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body data-page="{% block page_id %}dashboard{% endblock %}" data-requires-auth="true">
+  <div class="app-shell min-h-screen w-full">
+    <!-- Left Sidebar -->
+    {% include "components/sidebar.html" %}
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content Column -->
+    <div class="app-main min-w-0 w-full">
+      <!-- Top Navbar -->
+      {% include "components/navbar.html" %}
+
+      <!-- Dynamic Screen Content -->
+      <main class="app-content min-w-0 w-full px-3 sm:px-5 lg:px-7">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Persistent AI Chat Assistant Drawer & Floating Trigger -->
+  {% include "components/ai_chat.html" %}
+
+  <!-- Reusable Modals (Help, Confirm, Quick Preview) -->
+  {% include "components/modals.html" %}
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container-saas" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Shared Modules (Load order matters for Django integration) -->
+  <script src="{% static 'js/store.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/renderer.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/ai_chat.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

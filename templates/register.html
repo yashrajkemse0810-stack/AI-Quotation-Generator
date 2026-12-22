@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account | QuoteFlow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS utilities (CDN for local preview; use the build setup documented in README for production). -->
+  <script>
+    tailwind = { config: { corePlugins: { preflight: false }, theme: { extend: { colors: { quote: { ink: '#17211d', green: '#1f6b50', paper: '#f7f8f5' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body class="auth-page" data-auth-page="register">
+  <main class="auth-layout grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
+    <section class="auth-aside">
+      <a class="auth-brand" href="/home/"><span class="auth-brand-icon"><i class="bi bi-file-earmark-check"></i></span><span>QuoteFlow <b>AI</b></span></a>
+      <div class="auth-aside-content">
+        <span class="auth-eyebrow"><i class="bi bi-lightning-charge me-2"></i>GET STARTED</span>
+        <h1>Your next quote<br><span>starts here.</span></h1>
+        <p>Set up your workspace once, then create consistent quotations for every client and project.</p>
+        <div class="auth-stat-row"><div><strong>04</strong><small>Document templates</small></div><div><strong>01</strong><small>Simple workspace</small></div><div><strong>∞</strong><small>Ideas to quote</small></div></div>
+        <div class="auth-quote"><i class="bi bi-quote"></i><p>Spend less time formatting documents and more time building client relationships.</p></div>
+      </div>
+      <div class="auth-aside-foot">A clearer way to prepare business quotations.</div>
+    </section>
+    <section class="auth-main flex w-full items-center justify-center px-4 py-8 sm:px-8">
+      <div class="auth-card-wrap">
+        <div class="auth-mobile-brand"><span class="auth-brand-icon"><i class="bi bi-file-earmark-check"></i></span> QuoteFlow <b>AI</b></div>
+        <div class="auth-card auth-card-register">
+          <div class="auth-card-heading"><span class="auth-icon"><i class="bi bi-person-plus"></i></span><div><h2>Create your account</h2><p>Enter your details to set up your workspace.</p></div></div>
+          <div class="auth-alert" id="authAlert" role="alert" aria-live="polite"></div>
+          <form id="registerForm" novalidate>
+            <label class="auth-label" for="registerName">Full name</label>
+            <div class="auth-input-wrap"><i class="bi bi-person"></i><input id="registerName" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="80" required></div>
+            <label class="auth-label" for="registerCompany">Company name <span class="auth-optional">Optional</span></label>
+            <div class="auth-input-wrap"><i class="bi bi-building"></i><input id="registerCompany" name="company" type="text" autocomplete="organization" placeholder="Your business name" maxlength="120"></div>
+            <label class="auth-label" for="registerEmail">Work email</label>
+            <div class="auth-input-wrap"><i class="bi bi-envelope"></i><input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+            <label class="auth-label" for="registerPassword">Password</label>
+            <div class="auth-input-wrap"><i class="bi bi-lock"></i><input id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required><button type="button" class="password-toggle" data-toggle-password="registerPassword" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+            <div class="password-strength" id="passwordStrength"><span></span><span></span><span></span><span></span><small>Use at least 8 characters</small></div>
+            <label class="auth-label" for="registerConfirm">Confirm password</label>
+            <div class="auth-input-wrap"><i class="bi bi-shield-lock"></i><input id="registerConfirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required><button type="button" class="password-toggle" data-toggle-password="registerConfirm" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+            <label class="auth-check auth-terms"><input type="checkbox" id="acceptTerms" required><span>I agree to create a local demo account on this device.</span></label>
+            <button class="auth-submit" type="submit"><span>Create account</span><i class="bi bi-arrow-right"></i></button>
+          </form>
+          <div class="auth-divider"><span>ALREADY REGISTERED?</span></div>
+          <p class="auth-switch">Already have an account? <a href="/login/">Sign in</a></p>
+        </div>
+        <p class="auth-legal">Demo accounts are stored in this browser only. <span>© 2026 QuoteFlow AI</span></p>
+      </div>
+    </section>
+  </main>
+  <script src="/static/js/auth.js"></script>
+</body></html>

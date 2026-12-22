@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Quotations — QuoteFlow AI{% endblock %}
+{% block navbar_title %}Quotations{% endblock %}
+{% block page_id %}quotations{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>All Quotations</h1>
+    <p class="page-subtitle">Browse, search, filter, duplicate, reopen, or submit any quotation in your workspace.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <div class="btn-group" role="group" aria-label="View toggle">
+      <button type="button" class="btn btn-sm btn-outline-saas active" id="viewTableBtn" title="Table view"><i class="bi bi-list-ul"></i></button>
+      <button type="button" class="btn btn-sm btn-outline-saas" id="viewGridBtn" title="Card grid view"><i class="bi bi-grid-3x3-gap"></i></button>
+    </div>
+    <a href="/quotations/create/?new=1" class="btn btn-primary-saas">
+      <i class="bi bi-plus-lg"></i>
+      <span>Create New Quotation</span>
+    </a>
+  </div>
+</div>
+
+<div class="saas-card">
+  <!-- Filters Toolbar -->
+  <div class="saas-card-header flex-wrap gap-3">
+    <div class="filter-pills" id="statusFilterPills">
+      <button type="button" class="filter-pill active" data-status="ALL">All <span class="pill-count" data-count="ALL">0</span></button>
+      <button type="button" class="filter-pill" data-status="DRAFT">Draft <span class="pill-count" data-count="DRAFT">0</span></button>
+      <button type="button" class="filter-pill" data-status="SENT">Sent <span class="pill-count" data-count="SENT">0</span></button>
+      <button type="button" class="filter-pill" data-status="ACCEPTED">Accepted <span class="pill-count" data-count="ACCEPTED">0</span></button>
+      <button type="button" class="filter-pill" data-status="REJECTED">Rejected <span class="pill-count" data-count="REJECTED">0</span></button>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="position-relative">
+        <i class="bi bi-search position-absolute text-muted" style="left:11px;top:50%;transform:translateY(-50%);font-size:13px;"></i>
+        <input type="search" class="form-control form-control-sm" id="tableSearchInput" placeholder="Search quote #, client, PO..." style="padding-left:32px;width:230px;">
+      </div>
+      <select class="form-select form-select-sm" id="currencyFilterSelect" style="width:130px;">
+        <option value="ALL">All Currencies</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="GBP">GBP (£)</option>
+      </select>
+      <select class="form-select form-select-sm" id="sortSelect" style="width:155px;">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="amount_desc">Amount: High to Low</option>
+        <option value="amount_asc">Amount: Low to High</option>
+        <option value="valid_soon">Due date soon</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table View -->
+  <div id="tableViewWrap" class="table-responsive">
+    <table class="saas-table">
+      <thead>
+        <tr>
+          <th>Quotation #</th>
+          <th>Client</th>
+          <th>Template</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th class="text-end">Amount</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="quotationsTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Grid View -->
+  <div id="gridViewWrap" class="p-4 d-none">
+    <div class="row g-3" id="quotationsGridBody"></div>
+  </div>
+
+  <div class="px-4 py-3 border-top bg-light d-flex justify-content-between align-items-center">
+    <span class="small text-muted" id="tableResultSummary">Showing 0 quotations</span>
+    <span class="small text-muted"><i class="bi bi-database me-1"></i>Stored locally in browser (ready for <code class="font-mono-code">/api/quotations/</code>)</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
